@@ -84,3 +84,28 @@ The eventual champion of the power supply bracket was the DP100. I really like t
 To measure the distance between the permanent magnet and the electromagnet I used a Hall Effect sensor placed **underneath** the permanent magnet. Placing the Hall Effect sensor far from the electromagnet greatly simplifes this project because, since magnetic field is inverse to the square of the distance, it means that the sensor will primarily measure the field from the permanent magnet rather than a combined field that includes both magnets. Here it is under the magnet:
 
 ![hallsensor](/assets/pix/hallsensor.jpg)
+
+### The Computer
+
+I ran the control loop in Python on a Raspberry Pi. Since the Pi doesn't have analog inputs, it reads the Hall Effect sensor through an MCP3008 ADC over SPI. To drive the MOSFET, I used `pigpio` to output a 5500 Hz PWM signal on GPIO 4.
+
+### The Platform
+
+Everything sits on a 3D-printed stand I designed in OpenSCAD ([platform.scad](/assets/magnet/platform.scad)). The solenoid sits on top pointing down, the Hall Effect sensor sits on a small pedestal underneath, and the permanent magnet floats in between.
+
+## The PID Loop
+
+The full control script is in [pid_duty_magnet.py](/assets/magnet/pid_duty_magnet.py). It uses `simple_pid` with a 3-sample median filter on the Hall sensor voltage:
+
+```python
+hall_voltage0 = hall_voltage0_filter.filter(chan0.voltage)
+new_duty = pid(hall_voltage0)
+new_duty_int = int(new_duty * 255 / 100)
+pi.set_PWM_dutycycle(magnet_pin, new_duty_int)
+```
+
+Getting to stable parameters (`setpoint = 1.07`, `Kp = 170`, `Ki = 10.0`, `Kd = 5.0`, output limits `(35, 100)`) took a lot of dead ends. Earlier versions tried reading two Hall sensors at once and even fitting a `GradientBoostingRegressor` to subtract out the electromagnet's field, while logging to CSVs to plot afterward in Jupyter. Moving to a single sensor underneath the magnet, adding a background thread so I could type new `kp`/`ki`/`kd`/`setpoint`/`freq` values live in the terminal, and streaming the voltage, error, duty cycle, and P/I/D terms live to [Rerun](https://rerun.io/) made tuning much faster. Once it was stable I could even modulate the setpoint with a sine wave to make the magnet bob up and down.
+
+## The Korg Monologue
+
+The 5500 Hz PWM signal driving the MOSFET also feeds straight into the Korg Monologue's Audio In. As the PID loop adjusts the duty cycle to keep the magnet floating, you hear the control loop directly through the synth.
