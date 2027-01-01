@@ -54,7 +54,7 @@ def main():
         f'font-family="{FONT}">',
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
         f'<text x="{L}" y="32" fill="#111827" font-size="19" font-weight="700" letter-spacing="-0.3">'
-        'Since 1975, pick-up trucks have grown 34% in size</text>',
+        'Since 1975, pick-up trucks have grown 34% in weight</text>',
         f'<text x="{L}" y="55" fill="#111827" font-size="19" font-weight="700" letter-spacing="-0.3">'
         'while US construction productivity has declined 36%</text>',
         f'<text x="{L}" y="77" fill="#4b5563" font-size="12.5">'
