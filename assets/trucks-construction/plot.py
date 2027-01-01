@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 FONT = "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 
-W, H = 840, 520
-L, R, T, B = 68, 242, 88, 86
+W, H = 840, 536
+L, R, T, B = 68, 242, 108, 86
 X0, X1 = 1975, 2025
 Y0, Y1 = -45.0, 48.0
 
@@ -53,9 +53,11 @@ def main():
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
         f'font-family="{FONT}">',
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
-        f'<text x="{L}" y="34" fill="#111827" font-size="21" font-weight="700" letter-spacing="-0.3">'
-        'Bigger trucks, less construction</text>',
-        f'<text x="{L}" y="56" fill="#4b5563" font-size="13">'
+        f'<text x="{L}" y="32" fill="#111827" font-size="19" font-weight="700" letter-spacing="-0.3">'
+        'Since 1975, pick-up trucks have grown 34% in size</text>',
+        f'<text x="{L}" y="55" fill="#111827" font-size="19" font-weight="700" letter-spacing="-0.3">'
+        'while US construction productivity has declined 36%</text>',
+        f'<text x="{L}" y="77" fill="#4b5563" font-size="12.5">'
         'Percent change since 1975 · Average new U.S. vehicle weight vs. construction value added per worker</text>',
     ]
 

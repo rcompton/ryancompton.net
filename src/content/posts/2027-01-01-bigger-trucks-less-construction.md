@@ -1,6 +1,6 @@
 ---
-title: "Bigger trucks, less construction"
-description: "Since 1975, the average new U.S. pickup truck got 34% heavier while U.S. construction productivity fell 36%."
+title: "Since 1975, pick-up trucks have grown 34% in size while US construction productivity has declined 36%"
+description: "Average new U.S. pickup weight (EPA) vs. construction real value added per worker (BEA), 1975–2025."
 tags: ["economics"]
 image: "/assets/trucks-construction/trucks_vs_construction.svg"
 ---
